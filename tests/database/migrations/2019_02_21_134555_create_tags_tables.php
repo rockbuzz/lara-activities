@@ -19,10 +19,23 @@ return new class extends Migration
             $table->unsignedInteger('tag_id');
             $table->unsignedInteger('order')->default(0);
         });
+
+        Schema::create('videos', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('title');
+            $table->timestamps();
+        });
+
+        Schema::create('taggables', function (Blueprint $table) {
+            $table->unsignedInteger('tag_id');
+            $table->morphs('taggable');
+        });
     }
 
     public function down()
     {
+        Schema::dropIfExists('taggables');
+        Schema::dropIfExists('videos');
         Schema::dropIfExists('post_tag');
         Schema::dropIfExists('tags');
     }

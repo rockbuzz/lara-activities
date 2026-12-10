@@ -5,12 +5,11 @@ namespace Rockbuzz\LaraActivities\Traits;
 use Illuminate\Support\Collection;
 use Rockbuzz\LaraActivities\Activities;
 use Illuminate\Database\Eloquent\Model;
-use Fico7489\Laravel\Pivot\Traits\PivotEventTrait;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait RecordsActivity
 {
-    use PivotEventTrait;
+    use HasPivotEvents;
 
     public $old = [];
 

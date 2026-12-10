@@ -30,8 +30,7 @@
   "require": {
     "php": "^8.1",
     "ext-json": "*",
-    "laravel/framework": "^10.0|^11.0|^12.0|^13.0",
-    "rockbuzz/laravel-pivot": "^3.1"
+    "laravel/framework": "^10.0|^11.0|^12.0|^13.0"
   },
   "require-dev": {
     "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
