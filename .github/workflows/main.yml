@@ -1,0 +1,50 @@
+name: Main
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php_version: ['8.2', '8.3', '8.4']
+        laravel_version: ['10.*', '11.*', '12.*', '13.*']
+        exclude:
+          - php_version: '8.2'
+            laravel_version: '13.*'
+
+    name: PHP ${{ matrix.php_version }} - Laravel ${{ matrix.laravel_version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php_version }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate
+
+      # Every Laravel 10.x/11.x release has unpatched security advisories, so Composer
+      # (>= 2.9) refuses to install them. This only affects the compatibility test matrix.
+      - name: Allow Laravel versions without security support
+        if: matrix.laravel_version == '10.*' || matrix.laravel_version == '11.*'
+        run: composer config --no-plugins policy.advisories.block false
+
+      - name: Install dependencies for Laravel ${{ matrix.laravel_version }}
+        run: composer update --no-interaction --prefer-dist -W --with "laravel/framework:${{ matrix.laravel_version }}"
+
+      - name: Code style
+        run: vendor/bin/phpcs
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit

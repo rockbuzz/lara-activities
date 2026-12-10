@@ -7,7 +7,7 @@ use Rockbuzz\LaraActivities\Models\Activity;
 
 class ActivitiesController extends Controller
 {
-    public function index(Activity $activity = null)
+    public function index(?Activity $activity = null)
     {
         if ($activity) {
             return view('activities::details', compact('activity'));

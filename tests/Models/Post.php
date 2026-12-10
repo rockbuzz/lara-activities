@@ -3,6 +3,8 @@
 namespace Tests\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Rockbuzz\LaraActivities\Traits\RecordsActivity;
 
 class Post extends Model
@@ -18,11 +20,8 @@ class Post extends Model
     ];
 
     public $casts = [
-        'metadata' => 'array'
-    ];
-
-    protected $dates = [
-        'published_at'
+        'metadata' => 'array',
+        'published_at' => 'datetime'
     ];
 
     public function setPublicAttribute($value): void
@@ -34,5 +33,20 @@ class Post extends Model
     public function getPublicAttribute(): bool
     {
         return (bool)$this->metadata['public'];
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class)->withPivot('order');
+    }
+
+    public function featuredTags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class)->wherePivot('order', '>', 0);
+    }
+
+    public function labels(): MorphToMany
+    {
+        return $this->morphToMany(Tag::class, 'taggable');
     }
 }

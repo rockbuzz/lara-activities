@@ -3,12 +3,14 @@
 namespace Tests;
 
 use Tests\Models\{Post, User};
+use PHPUnit\Framework\Attributes\Test;
+use Tests\Factories\{ActivityFactory, PostFactory, UserFactory};
 use Rockbuzz\LaraActivities\Models\Activity;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class ActivityTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function activity_has_casts()
     {
         $activity = new Activity();
@@ -19,11 +21,11 @@ class ActivityTest extends TestCase
         ], $activity->getCasts());
     }
 
-    /** @test */
+    #[Test]
     public function activity_has_subject()
     {
-        $post = factory(Post::class)->create();
-        $activity = factory(Activity::class)->create([
+        $post = PostFactory::new()->create();
+        $activity = ActivityFactory::new()->create([
             'subject_id' => $post->id,
             'subject_type' => Post::class
         ]);
@@ -32,11 +34,11 @@ class ActivityTest extends TestCase
         $this->assertEquals($post->id, $activity->subject->id);
     }
 
-    /** @test */
+    #[Test]
     public function activity_has_causer()
     {
-        $user = factory(User::class)->create();
-        $activity = factory(Activity::class)->create([
+        $user = UserFactory::new()->create();
+        $activity = ActivityFactory::new()->create([
             'causer_id' => $user->id,
             'causer_type' => User::class
         ]);

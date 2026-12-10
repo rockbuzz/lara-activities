@@ -45,7 +45,7 @@ class Activities
         return $this;
     }
 
-    public function recordActivity(Model $model, string $event, string $relationName = null, array $pivotIds = null)
+    public function recordActivity(Model $model, string $event, ?string $relationName = null, ?array $pivotIds = null)
     {
         $activity = $this->activity;
 
@@ -72,8 +72,12 @@ class Activities
         ] : null;
     }
 
-    protected function getType(Model $model, string $event, string $relationName = null, array $pivotIds = null): string
-    {
+    protected function getType(
+        Model $model,
+        string $event,
+        ?string $relationName = null,
+        ?array $pivotIds = null
+    ): string {
         $identifier = config('activities.identifier.' . $event);
         $className = (new ReflectionClass($model))->getShortName();
 
