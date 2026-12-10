@@ -34,6 +34,12 @@ jobs:
       - name: Validate composer.json
         run: composer validate
 
+      # Every Laravel 10.x/11.x release has unpatched security advisories, so Composer
+      # (>= 2.9) refuses to install them. This only affects the compatibility test matrix.
+      - name: Allow Laravel versions without security support
+        if: matrix.laravel_version == '10.*' || matrix.laravel_version == '11.*'
+        run: composer config --no-plugins policy.advisories.block false
+
       - name: Install dependencies for Laravel ${{ matrix.laravel_version }}
         run: composer update --no-interaction --prefer-dist -W --with "laravel/framework:${{ matrix.laravel_version }}"
 
