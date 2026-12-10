@@ -4,11 +4,12 @@ namespace Tests;
 
 use Tests\Models\{Post, User};
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\Test;
 use Rockbuzz\LaraActivities\Models\Activity;
 
 class RecordsActivityTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_records_activity_when_a_post_is_created()
     {
         $user = User::create([
@@ -39,7 +40,7 @@ class RecordsActivityTest extends TestCase
         $this->assertNull($activity->changes);
     }
 
-    /** @test */
+    #[Test]
     public function it_records_activity_when_a_post_is_updated()
     {
         $this->knownDate();
@@ -100,7 +101,7 @@ class RecordsActivityTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_records_activity_when_a_post_is_deleted()
     {
         $user = User::create([
@@ -130,7 +131,7 @@ class RecordsActivityTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_records_activity_in_other_table()
     {
         $user = User::create([

@@ -14,17 +14,8 @@ class TestCase extends OrchestraTestCase
 
         $this->loadLaravelMigrations(['--database' => 'testing']);
 
-        $this->loadMigrationsFrom([
-            '--database' => 'testing',
-            '--path' => realpath(__DIR__ . '/../src/database/migrations'),
-        ]);
-
-        $this->loadMigrationsFrom([
-            '--database' => 'testing',
-            '--path' => realpath(__DIR__ . '/database/migrations'),
-        ]);
-
-        $this->withFactories(__DIR__ . '/database/factories');
+        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__ . '/database/migrations');
     }
 
     protected function getEnvironmentSetUp($app)
