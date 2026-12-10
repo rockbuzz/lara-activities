@@ -21,8 +21,8 @@ trait RecordsActivity
         static::getEventsToRecord()->each(function ($event) {
             return static::$event(function (
                 Model $model,
-                string $relationName = null,
-                array $pivotIds = null
+                ?string $relationName = null,
+                ?array $pivotIds = null
             ) use ($event) {
                 if ('updated' === $event) {
                     $model->old = $model->getOriginal();

@@ -7,7 +7,14 @@ Lara Activities is a Laravel package that monitors activities for creating, edit
 
 ## Requirements
 
-PHP: >=7.3
+| lara-activities | PHP | Laravel |
+|---|---|---|
+| 4.x | ^8.1 | 10.x – 13.x |
+| 3.x | >=7.3 | 7.x – 12.x |
+
+Since 4.0 the pivot events (`pivotAttached`, `pivotDetached`, `pivotUpdated`) come from
+[rockbuzz/laravel-pivot](https://github.com/rockbuzz/laravel-pivot), a maintained fork of
+`fico7489/laravel-pivot` (same `Fico7489\Laravel\Pivot` namespace).
 
 ## Install
 

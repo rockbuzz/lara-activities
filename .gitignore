@@ -1,4 +1,5 @@
 vendor/
 .idea
 .phpunit.result.cache
-tests/report/
+tests/report/composer.lock
+.phpunit.cache/
